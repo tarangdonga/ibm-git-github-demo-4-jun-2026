@@ -48,7 +48,7 @@ public class EmployeeService {
     public List<Employee> getByDesignation(String designation) {
         return repository.findAll()
                 .stream()
-                .filter(employee -> employee.getDesignation().equalsIgnoreCase(designation))
+                .filter(employee -> designation.equalsIgnoreCase(employee.getDesignation()))
                 .collect(Collectors.toList());
     }
 
