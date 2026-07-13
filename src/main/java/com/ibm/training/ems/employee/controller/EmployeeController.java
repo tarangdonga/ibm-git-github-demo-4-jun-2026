@@ -53,6 +53,11 @@ public class EmployeeController {
         service.delete(id);
     }
 
-    // Add your new endpoint here.
+    
+    @GetMapping("/designation/{designation}")
+    public List<Employee> getByDesignation(@PathVariable String designation){
+        return service.getByDesignation(designation);
+    }
+
 
 }
