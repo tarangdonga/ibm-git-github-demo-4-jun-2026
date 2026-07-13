@@ -6,11 +6,14 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 /**
- * Business logic layer for Employee — owned by the Service Engineer on Team Employee.
+ * Business logic layer for Employee — owned by the Service Engineer on Team
+ * Employee.
  *
- * TODO (Lab): Add a method `List<Employee> getByDesignation(String designation)` that filters in-memory using the repository's findAll().
+ * TODO (Lab): Add a method `List<Employee> getByDesignation(String
+ * designation)` that filters in-memory using the repository's findAll().
  */
 @Service
 public class EmployeeService {
@@ -42,6 +45,11 @@ public class EmployeeService {
         repository.deleteById(id);
     }
 
-    // Add your new method here.
+    public List<Employee> getByDesignation(String designation) {
+        return repository.findAll()
+                .stream()
+                .filter(employee -> designation.equalsIgnoreCase(employee.getDesignation()))
+                .collect(Collectors.toList());
+    }
 
 }
